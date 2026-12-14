@@ -14,9 +14,10 @@
   <link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair-display-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/hero.webp" as="image" fetchpriority="high">
-  <!-- CDN-стилі плагінів — у <head>, до власного CSS, щоб розмітка не «стрибала» (FOUC) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <!-- ЛР10. CSS плагінів через CDN jsDelivr (точні версії) — у <head>, до власного CSS, щоб розмітка не «стрибала» (FOUC) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="bg-cream font-sans text-base leading-relaxed text-ink antialiased">
@@ -432,7 +433,7 @@
               <blockquote class="mt-3 flex-1"><p class="mb-4 font-display text-lg italic leading-relaxed text-ink">Нарешті бачу, що в мене чисте, а що в пранні. Ранок без хаосу перед шафою!</p></blockquote>
               <figcaption class="flex items-center gap-3 text-sm text-muted">
                 <img class="h-12 w-12 shrink-0 rounded-full" src="assets/images/avatar-olena.svg" alt="" width="48" height="48" loading="lazy">
-                <span>Олена, 24 · студентка, Львів</span>
+                <span>Олена, 24 · студентка, Львів · <strong class="font-semibold text-wine">Look Builder</strong></span>
               </figcaption>
             </figure>
           </div>
@@ -442,7 +443,7 @@
               <blockquote class="mt-3 flex-1"><p class="mb-4 font-display text-lg italic leading-relaxed text-ink">Price-alert спрацював на кросівки мого розміру — заощадила 1 200 грн.</p></blockquote>
               <figcaption class="flex items-center gap-3 text-sm text-muted">
                 <img class="h-12 w-12 shrink-0 rounded-full" src="assets/images/avatar-iryna.svg" alt="" width="48" height="48" loading="lazy">
-                <span>Ірина, 31 · маркетологиня, Київ</span>
+                <span>Ірина, 31 · маркетологиня, Київ · <strong class="font-semibold text-wine">Price-alert</strong></span>
               </figcaption>
             </figure>
           </div>
@@ -452,7 +453,7 @@
               <blockquote class="mt-3 flex-1"><p class="mb-4 font-display text-lg italic leading-relaxed text-ink">Look Builder — як гра: за хвилину зібрала образи на весь тиждень.</p></blockquote>
               <figcaption class="flex items-center gap-3 text-sm text-muted">
                 <img class="h-12 w-12 shrink-0 rounded-full" src="assets/images/avatar-sofiia.svg" alt="" width="48" height="48" loading="lazy">
-                <span>Софія, 19 · студентка, Одеса</span>
+                <span>Софія, 19 · студентка, Одеса · <strong class="font-semibold text-wine">Look Builder</strong></span>
               </figcaption>
             </figure>
           </div>
@@ -462,7 +463,7 @@
               <blockquote class="mt-3 flex-1"><p class="mb-4 font-display text-lg italic leading-relaxed text-ink">Капсульні добірки допомогли зібрати базу на сезон без зайвих покупок.</p></blockquote>
               <figcaption class="flex items-center gap-3 text-sm text-muted">
                 <img class="h-12 w-12 shrink-0 rounded-full" src="assets/images/avatar-marta.svg" alt="" width="48" height="48" loading="lazy">
-                <span>Марта, 27 · дизайнерка, Харків</span>
+                <span>Марта, 27 · дизайнерка, Харків · <strong class="font-semibold text-wine">Капсули</strong></span>
               </figcaption>
             </figure>
           </div>
@@ -472,7 +473,7 @@
               <blockquote class="mt-3 flex-1"><p class="mb-4 font-display text-lg italic leading-relaxed text-ink">Планувальник образів економить мені двадцять хвилин щоранку.</p></blockquote>
               <figcaption class="flex items-center gap-3 text-sm text-muted">
                 <img class="h-12 w-12 shrink-0 rounded-full" src="assets/images/avatar-khrystyna.svg" alt="" width="48" height="48" loading="lazy">
-                <span>Христина, 35 · викладачка, Івано-Франківськ</span>
+                <span>Христина, 35 · викладачка, Івано-Франківськ · <strong class="font-semibold text-wine">Планувальник</strong></span>
               </figcaption>
             </figure>
           </div>
@@ -625,9 +626,9 @@
     <p class="mx-auto w-full max-w-container px-4 md:px-6 lg:px-8 mt-10 border-t border-white/10 pt-6 text-sm">© 2026 Vesti. Навчальний проєкт, НУ «Львівська політехніка».</p>
   </footer>
 
-  <!-- CDN-скрипти плагінів — перед </body>; ініціалізація — у js/main.js (DOMContentLoaded) -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <!-- ЛР10. JS-плагіни (Vanilla JS) через CDN з точними версіями — перед </body>; ініціалізація — у js/main.js (DOMContentLoaded) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <script src="js/main.js"></script>
   <script src="js/app.js" defer></script>

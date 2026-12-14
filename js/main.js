@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
       spaceBetween: 30,                // відстань між слайдами, px
       slidesPerView: 1,                // mobile-first: 1 слайд
       speed: 600,                      // тривалість анімації переходу, мс
+      grabCursor: true,                // курсор-«рука» при наведенні
       autoplay: reduceMotion ? false : {
         delay: 3500,                   // пауза між автоперемиканнями, мс
         disableOnInteraction: false,   // після ручного перемикання автоплей триває
@@ -17,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
       },
       pagination: { el: '.reviews-controls .swiper-pagination', clickable: true },
       navigation: { nextEl: '.reviews-controls .swiper-button-next', prevEl: '.reviews-controls .swiper-button-prev' },
-      keyboard: { enabled: true },
+      keyboard: { enabled: true, onlyInViewport: true },
       a11y: {
         prevSlideMessage: 'Попередній відгук',
         nextSlideMessage: 'Наступний відгук',
@@ -50,10 +51,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (typeof Fancybox !== 'undefined') {
     Fancybox.bind("[data-fancybox='vesti-gallery']", {
       Carousel: { transition: 'fade' },          // плавне згасання між зображеннями
-      Images: { Panzoom: { maxScale: 3 } },      // максимальне збільшення ×3
+      Images: { zoom: true, Panzoom: { maxScale: 3 } },  // зум та максимальне збільшення ×3
+      Thumbs: { type: 'classic' },               // мініатюри внизу
+      Toolbar: { display: { left: ['infobar'], middle: [], right: ['zoomIn', 'zoomOut', 'slideshow', 'fullscreen', 'close'] } },
       l10n: {                                    // українські підписи кнопок
         CLOSE: 'Закрити', NEXT: 'Далі', PREV: 'Назад',
-        TOGGLE_ZOOM: 'Збільшити/зменшити', TOGGLE_FULLSCREEN: 'На весь екран',
+        ZOOMIN: 'Збільшити', ZOOMOUT: 'Зменшити', ERROR: 'Не вдалося завантажити зображення', TOGGLE_FULLSCREEN: 'На весь екран',
         TOGGLE_SLIDESHOW: 'Слайд-шоу', TOGGLE_THUMBS: 'Мініатюри', DOWNLOAD: 'Завантажити'
       }
     });
